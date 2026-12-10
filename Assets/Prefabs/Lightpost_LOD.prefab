@@ -355,15 +355,15 @@ LODGroup:
   m_AnimateCrossFading: 0
   m_LastLODIsBillboard: 0
   m_LODs:
-  - screenRelativeHeight: 0.3977769
+  - screenRelativeHeight: 0.0225
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 7772597459774265511}
-  - screenRelativeHeight: 0.11281864
+  - screenRelativeHeight: 0.0125
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 5357210445397475427}
-  - screenRelativeHeight: 0.01284082
+  - screenRelativeHeight: 0.0025
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 7719170304979315640}
@@ -415,6 +415,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 932f5701d30c13e40bf3955ed60e9fdb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 932f5701d30c13e40bf3955ed60e9fdb, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 932f5701d30c13e40bf3955ed60e9fdb, type: 3}
       propertyPath: m_Name
@@ -485,7 +489,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 932f5701d30c13e40bf3955ed60e9fdb, type: 3}
       propertyPath: m_MeshLodSelectionBias
-      value: -2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 932f5701d30c13e40bf3955ed60e9fdb, type: 3}
       propertyPath: m_Name
@@ -556,7 +560,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 932f5701d30c13e40bf3955ed60e9fdb, type: 3}
       propertyPath: m_MeshLodSelectionBias
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 932f5701d30c13e40bf3955ed60e9fdb, type: 3}
       propertyPath: m_Name
