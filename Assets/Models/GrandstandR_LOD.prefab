@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: a7eb3c59be1aa494e893b432abd685d4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -19.717112
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a7eb3c59be1aa494e893b432abd685d4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00000015578553
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a7eb3c59be1aa494e893b432abd685d4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.186846
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a7eb3c59be1aa494e893b432abd685d4, type: 3}
       propertyPath: m_LocalRotation.w
