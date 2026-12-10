@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-public class UImanager : MonoBehaviour
+public class MenuUI : MonoBehaviour
 {
     [Header("Botones")]
     public Button play;
@@ -14,10 +14,6 @@ public class UImanager : MonoBehaviour
     public GameObject cofigurationPanel;
     public GameObject gameplayPanel;
     public GameObject pausePanel;
-
-    [Header("Elementos del canvas")]
-    public TextMeshPro cronometer;
-    public TextMeshPro coins;
 
     void Start()
     {
