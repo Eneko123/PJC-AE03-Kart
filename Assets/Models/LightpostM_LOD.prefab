@@ -177,7 +177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 4eed4bc71dbd01a42b39804131d0901c, type: 3}
       propertyPath: m_MeshLodSelectionBias
-      value: -2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4eed4bc71dbd01a42b39804131d0901c, type: 3}
       propertyPath: m_Name
@@ -357,6 +357,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 4eed4bc71dbd01a42b39804131d0901c, type: 3}
+      propertyPath: m_MeshLodSelectionBias
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4eed4bc71dbd01a42b39804131d0901c, type: 3}
       propertyPath: m_Name
       value: lightPostModern (2)
@@ -426,7 +430,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 4eed4bc71dbd01a42b39804131d0901c, type: 3}
       propertyPath: m_MeshLodSelectionBias
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4eed4bc71dbd01a42b39804131d0901c, type: 3}
       propertyPath: m_Name
