@@ -5,6 +5,7 @@ public class Meta : MonoBehaviour
     public int vueltasTotales = 3;
     // Arrastra aquí los checkpoints en el Inspector
     public Checkpoint[] checkpoints;
+    public Checkpoint lastPonit;
 
     private int vueltaActual = 0;
     private bool terminado = false;
