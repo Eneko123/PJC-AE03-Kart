@@ -28,6 +28,10 @@ public class Movimiento : MonoBehaviour
     public float groundCheck = 0.15f;
     public LayerMask groundMask = ~0;
 
+    [Header("Slope")]
+    public float alignSpeed = 10f;  //Lo rapido que se inclina el kart con la pendiente
+    public float extraRayo = 0.5f;  //Margen extra del rayo para detectar el suelo en las rampas
+
     private Rigidbody rb;
     private Collider col;
 
@@ -55,7 +59,7 @@ public class Movimiento : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
-        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;   //Congelamos ya las rotaciones aqui 
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;   //La fisica no lo vuelca, la inclinacion la hacemos nosotros en FixedUpdate
         rb.centerOfMass = new Vector3(0f, -0.4f, 0f);   //Se pone mas bajo para mucha mas estabilidad como en todo 
 
         moveAction = new InputAction("Move", InputActionType.Value);
@@ -84,7 +88,7 @@ public class Movimiento : MonoBehaviour
         mouseDeltaAction.Disable();
         mouseHoldAction.Disable();
     }
-   
+
 
     void Update()
     {
@@ -97,18 +101,21 @@ public class Movimiento : MonoBehaviour
             steerInput += mouseDeltaAction.ReadValue<Vector2>().x * mouseSensitivity;
         }
         steerInput = Mathf.Clamp(steerInput, -1f, 1f);
-        
+
     }
     private void FixedUpdate()
     {
         float dt = Time.fixedDeltaTime;
-        bool Grounded = Physics.Raycast(col.bounds.center, Vector3.down, col.bounds.extents.y + groundCheck, groundMask, QueryTriggerInteraction.Ignore);
+
+        //El rayo va hacia abajo del kart (no del mundo) para que funcione en las rampas
+        RaycastHit hit;
+        bool Grounded = Physics.Raycast(col.bounds.center, -transform.up, out hit, col.bounds.extents.y + groundCheck + extraRayo, groundMask, QueryTriggerInteraction.Ignore);
 
         Vector3 local = transform.InverseTransformDirection(Vel);
 
         if (Grounded)
         {
-            if(throttleInput > 0.01f)
+            if (throttleInput > 0.01f)
             {
                 if (local.z < 0f)                   //si va hacia atrasd hace que frene
                 {
@@ -141,6 +148,20 @@ public class Movimiento : MonoBehaviour
 
             Vel = transform.TransformDirection(local);
         }
+
+        //Rotacion final: empezamos con la actual y le sumamos inclinacion y giro
+        Quaternion rotacion = rb.rotation;
+
+        //Inclinacion segun la pendiente del suelo
+        //Solo se inclina si la pendiente es razonable (menos de 45 grados)
+        if (Grounded && Vector3.Angle(hit.normal, Vector3.up) < 45f)
+        {
+            Debug.DrawRay(hit.point, hit.normal * 2f, Color.red);
+
+            Quaternion inclinacion = Quaternion.FromToRotation(transform.up, hit.normal) * rb.rotation;
+            rotacion = Quaternion.Slerp(rb.rotation, inclinacion, alignSpeed * dt);
+        }
+
         //direction
         bool reversing = throttleInput < -0.01f;
         bool canSteer = Grounded && Mathf.Abs(local.z) > minTurnSpeed && (turnReverse || !reversing);
@@ -150,8 +171,11 @@ public class Movimiento : MonoBehaviour
             float speedFactor = Mathf.Clamp01(Mathf.Abs(local.z) / maxSpeed + 0.3f);
             float dir = local.z >= 0f ? 1f : -1f;
             float angle = steerInput * turnSpeed * speedFactor * dir * dt;
-            rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, angle, 0f));
+            rotacion = rotacion * Quaternion.Euler(0f, angle, 0f);
         }
+
+        //Un solo MoveRotation con todo junto
+        rb.MoveRotation(rotacion);
     }
-    
+
 }

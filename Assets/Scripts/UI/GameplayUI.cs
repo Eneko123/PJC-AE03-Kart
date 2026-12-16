@@ -10,11 +10,13 @@ public class GameplayUI : MonoBehaviour
     public float coinNum;
     [SerializeField] private bool cuentaRegresiva = false;
 
+
     [Header("Elementos del canvas")]
     public TMP_Text cronometer;
     public TMP_Text coins;
     public Button back;
     public Button continuar;
+    public TMP_Text vueltas;
 
     [Header("Paneles")]
     public GameObject pausePanel;
@@ -88,5 +90,15 @@ public class GameplayUI : MonoBehaviour
         estaCorriendo = true;
 
         Time.timeScale = 1f;
+    }
+
+    public void ActualizarVueltas(int actual, int total)
+    {
+        vueltas.text = $"Vuelta {actual}/{total}";
+    }
+
+    public void CarreraTerminada()
+    {
+        estaCorriendo = false; //para el cronometro
     }
 }

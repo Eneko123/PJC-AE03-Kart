@@ -6,9 +6,15 @@ public class Meta : MonoBehaviour
     // Arrastra aquí los checkpoints en el Inspector
     public Checkpoint[] checkpoints;
     public Checkpoint lastPonit;
+    public GameplayUI ui;
 
     private int vueltaActual = 0;
     private bool terminado = false;
+
+    void Start()
+    {
+        ui.ActualizarVueltas(1, vueltasTotales);
+    }
 
     void OnTriggerEnter(Collider other)
     {
@@ -29,7 +35,12 @@ public class Meta : MonoBehaviour
         if (vueltaActual >= vueltasTotales)
         {
             terminado = true;
+            ui.CarreraTerminada();
             CoinManager.Instance.CircuitoTerminado();
+        }
+        else
+        {
+            ui.ActualizarVueltas(vueltaActual + 1, vueltasTotales);
         }
     }
 }
