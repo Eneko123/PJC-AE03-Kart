@@ -1,42 +1,83 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameplayUI : MonoBehaviour
 {
     [Header("Datos")]
-    public float cronoNum;
+    public float tiempoInicial;
     public float coinNum;
+    [SerializeField] private bool cuentaRegresiva = false;
 
     [Header("Elementos del canvas")]
-    public TextMeshPro cronometer;
-    public TextMeshPro coins;
+    public TMP_Text cronometer;
+    public TMP_Text coins;
+    public Button back;
+    public Button continuar;
 
     [Header("Paneles")]
     public GameObject pausePanel;
     public GameObject gameplayPanel;
 
+    private float tiempoActual;
+    private bool estaCorriendo = true;
+
     void Start()
     {
+        back.onClick.AddListener(VoverMenuInicial);
+        continuar.onClick.AddListener(Gameplay);
+        tiempoActual = cuentaRegresiva ? tiempoInicial : 0f;
+        ActualizarCronometro(tiempoActual);
+
         Gameplay();
     }
 
-    void Update() { }
+    void Update() 
+    {
+        if (!estaCorriendo) return;
+
+        if (cuentaRegresiva)
+        {
+            tiempoActual -= Time.deltaTime;
+            if (tiempoActual <= 0f)
+            {
+                tiempoActual = 0f;
+                estaCorriendo = false;
+                Debug.Log("Pasan cosas, y la persona que juega es muy mala"); 
+            }
+        }
+        else
+        {
+            tiempoActual += Time.deltaTime;
+        }
+
+        ActualizarCronometro(tiempoActual);
+    }
 
     public void ActualizarCoins()
     {
 
     }
 
-    public void CronometroInicio()
+    private void ActualizarCronometro(float tiempo)
     {
-        cronoNum = 0;
+        int minutos = Mathf.FloorToInt(tiempo / 60f);
+        int segundos = Mathf.FloorToInt(tiempo % 60f);
+
+        cronometer.text = $"{minutos:00}:{segundos:00}";
+    }
+    public void VoverMenuInicial()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 
 
     //Menus
     public void Pausa()
     {
-       pausePanel.SetActive(false);
+        pausePanel.SetActive(true);
+        estaCorriendo = false;
 
         Time.timeScale = 0f;
     }
@@ -44,6 +85,7 @@ public class GameplayUI : MonoBehaviour
     {
         pausePanel.SetActive(false);
         gameplayPanel.SetActive(true);
+        estaCorriendo = true;
 
         Time.timeScale = 1f;
     }
