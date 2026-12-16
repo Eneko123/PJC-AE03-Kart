@@ -20,9 +20,10 @@ public class MenuUI : MonoBehaviour
     public GameObject rankingPanel;
 
     [Header("Elementos Extras")]
-    public Slider volumen;
+    public Slider sonidojuego;
     private float tiempoR;
-    
+    private const string MasterVolumeKey = "MasterVolume";
+
 
     void Start()
     {
@@ -34,7 +35,26 @@ public class MenuUI : MonoBehaviour
         backC.onClick.AddListener(AbirInicio);
         backR.onClick.AddListener(AbirInicio);
 
+        SliderSonido();
         AbirInicio();
+    }
+
+    //extras
+    public void SliderSonido()
+    {
+        float savedVolume = PlayerPrefs.GetFloat(MasterVolumeKey, 1f);
+        AudioListener.volume = savedVolume;
+
+        if (sonidojuego != null)
+        {
+            sonidojuego.value = savedVolume;
+            sonidojuego.onValueChanged.AddListener(ConfigurarSonido);
+        }
+    }
+    public void ConfigurarSonido(float value)
+    {
+        AudioListener.volume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(MasterVolumeKey, AudioListener.volume);
     }
 
     //Cambios de menus

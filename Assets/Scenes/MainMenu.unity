@@ -1604,7 +1604,7 @@ MonoBehaviour:
   inicioPanel: {fileID: 804202585}
   cofigurationPanel: {fileID: 659151209}
   rankingPanel: {fileID: 492083328}
-  volumen: {fileID: 1646899876}
+  sonidojuego: {fileID: 1646899876}
 --- !u!114 &1251924682
 MonoBehaviour:
   m_ObjectHideFlags: 0
