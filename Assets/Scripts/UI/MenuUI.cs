@@ -2,24 +2,66 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
+using Unity.VisualScripting;
 
 public class MenuUI : MonoBehaviour
 {
     [Header("Botones")]
     public Button play;
     public Button cunfiguration;
+    public Button ranking;
+    public Button backC;
+    public Button backR;
     public Button exit;
 
     [Header("Paneles")]
+    public GameObject inicioPanel;
     public GameObject cofigurationPanel;
-    public GameObject gameplayPanel;
-    public GameObject pausePanel;
+    public GameObject rankingPanel;
+
+    [Header("Elementos Extras")]
+    public Slider volumen;
+    private float tiempoR;
+    
 
     void Start()
     {
-        
+        //asignacion a cada boton
+        exit.onClick.AddListener(Quit);
+        play.onClick.AddListener(Game);
+        cunfiguration.onClick.AddListener(AbirConfiguracion);
+        ranking.onClick.AddListener(AbirRanking);
+        backC.onClick.AddListener(AbirInicio);
+        backR.onClick.AddListener(AbirInicio);
+
+        AbirInicio();
     }
 
+    //Cambios de menus
+    public void AbirInicio()
+    {
+        inicioPanel.SetActive(true);
+        cofigurationPanel.SetActive(false);
+        rankingPanel.SetActive(false);
+    }
+    public void AbirConfiguracion()
+    {
+        inicioPanel.SetActive(false);
+        cofigurationPanel.SetActive(true);
+        rankingPanel.SetActive(false);
+    }
+    public void AbirRanking()
+    {
+        inicioPanel.SetActive(false);
+        cofigurationPanel.SetActive(false);
+        rankingPanel.SetActive(true);
+    }
+
+    //Gestion fuera del menu
+    private void Game()
+    {
+        SceneManager.LoadScene("Nivel");
+    }
     private void Quit()
     {
         Application.Quit();
