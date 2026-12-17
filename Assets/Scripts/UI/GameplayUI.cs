@@ -8,7 +8,10 @@ public class GameplayUI : MonoBehaviour
     [Header("Datos")]
     public float tiempoInicial;
     public float coinNum;
+    public string datostiempoguardar;
     [SerializeField] private bool cuentaRegresiva = false;
+    private float tiempoActual;
+    private bool estaCorriendo = true;
 
 
     [Header("Elementos del canvas")]
@@ -22,8 +25,6 @@ public class GameplayUI : MonoBehaviour
     public GameObject pausePanel;
     public GameObject gameplayPanel;
 
-    private float tiempoActual;
-    private bool estaCorriendo = true;
 
     void Start()
     {
@@ -99,6 +100,7 @@ public class GameplayUI : MonoBehaviour
 
     public void CarreraTerminada()
     {
-        estaCorriendo = false; //para el cronometro
+        datostiempoguardar = cronometer.text; //guardamos el cronometro para luego pasarle
+        estaCorriendo = false; 
     }
 }

@@ -25,7 +25,7 @@ public class Coins : MonoBehaviour
         transform.Rotate(0, velocidadGiro * Time.deltaTime, 0, Space.World);
     }
 
-    void OnTriggerEnter(Collider other)
+    public void OnTriggerEnter(Collider other)
     {
         if (recogida || !other.CompareTag("Player")) return;
 

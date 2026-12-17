@@ -11,8 +11,8 @@ public class CoinManager : MonoBehaviour
     public static CoinManager Instance;
 
     // Arrastra aquí tus textos del Canvas
-    public TextMeshProUGUI coinText;
-    public TextMeshProUGUI rankingText;
+    public TMP_Text coinText;
+    public TMP_Text rankingText;
     public string prefijo = "Monedas: ";
     public int puestosRanking = 5;
 
@@ -32,7 +32,7 @@ public class CoinManager : MonoBehaviour
         // Las monedas siempre empiezan en 0, solo se carga el ranking
         UpdateUI();
         await CargarRanking();
-        MostrarRanking();
+        //MostrarRanking();
     }
 
     public void AddCoins(int amount)
@@ -62,7 +62,7 @@ public class CoinManager : MonoBehaviour
     {
         ranking.Clear();
         await GuardarRanking();
-        MostrarRanking();
+        //MostrarRanking();
     }
 
     private async Task RegistrarPuntuacion()
@@ -82,7 +82,7 @@ public class CoinManager : MonoBehaviour
             Debug.Log("[Ranking] " + coins + " monedas, no entra en el ranking");
         }
 
-        MostrarRanking();
+        //MostrarRanking();
     }
 
     // Devuelve el puesto conseguido (1, 2, 3...) o 0 si no entra
