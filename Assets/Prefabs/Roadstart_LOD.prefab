@@ -93,8 +93,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 11.52141, y: 0.09930281, z: 20}
-  m_Center: {x: 5.760705, y: 0.049651407, z: 10}
+  m_Size: {x: 10, y: 0.2, z: 20}
+  m_Center: {x: 6.5, y: 0.1, z: 10}
 --- !u!23 &3477658509514851025 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 6a47092efb863a54390eb24d3b9f9926, type: 3}
@@ -301,8 +301,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 12.6, y: 0.01720538, z: 20}
-  m_Center: {x: 6.3, y: 0.00860269, z: 10}
+  m_Size: {x: 10, y: 0.2, z: 20}
+  m_Center: {x: 6.5, y: 0.1, z: 10}
 --- !u!4 &6711477653248068170 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6a47092efb863a54390eb24d3b9f9926, type: 3}
@@ -396,8 +396,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 11.31048, y: 0.0350585, z: 20}
-  m_Center: {x: 5.65524, y: 0.01752925, z: 10}
+  m_Size: {x: 10, y: 0.2, z: 20}
+  m_Center: {x: 6.5, y: 0.1, z: 10}
 --- !u!4 &7552532897755203805 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6a47092efb863a54390eb24d3b9f9926, type: 3}
