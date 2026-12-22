@@ -9,7 +9,16 @@ public class Water : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            player.transform.position = meta.lastPonit.transform.position;
+       
+            Transform punto = meta.transform;
+            if (meta.lastPonit != null) punto = meta.lastPonit.transform;
+
+            player.transform.position = punto.position;
+
+         
+            Rigidbody rb = player.GetComponent<Rigidbody>();
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
         }
     }
 }
