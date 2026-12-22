@@ -1,13 +1,15 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(Collider))]
-
-
 public class Movimiento : MonoBehaviour
 {
+    [Header("Input")]
+    public InputActionAsset controls; 
+    public string actionMapName = "Car"; 
+
     [Header("Movement")]
     public float acceleration = 30f;
     public float reverseAcceleration = 15f;
@@ -24,7 +26,7 @@ public class Movimiento : MonoBehaviour
     public float mouseSensitivity = 0.005f;
 
     [Header("Grip")]
-    public float grip = 10f;    //Cuanto más alto esté va a derrapar menos, vamos probando
+    public float grip = 10f;    //Cuanto mï¿½s alto estï¿½ va a derrapar menos, vamos probando
     public float groundCheck = 0.15f;
     public LayerMask groundMask = ~0;
 
@@ -35,74 +37,80 @@ public class Movimiento : MonoBehaviour
     private Rigidbody rb;
     private Collider col;
 
-    //Las creo x código, pongo aqui lo que es cada cosa
-    private InputAction moveAction;     // WASD - flechas - stick izq
-    private InputAction triggerAction;  //mando: rt-lt
-    private InputAction mouseHoldAction;    //rmb
-    private InputAction mouseDeltaAction;
+    private InputActionMap map;
+    private InputAction moveAction;  
+    private InputAction throttleAction; 
+    private InputAction steerHoldAction; 
+    private InputAction steerDeltaAction;
 
     private float throttleInput;
     private float steerInput;
 
     private Vector3 Vel
     {
-#if UNITY_6000_0_OR_NEWER
         get => rb.linearVelocity;
         set => rb.linearVelocity = value;
-#else
-        get => rb.velocity;
-        set => rb.velocity = value;
-#endif
     }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
-        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;   //La fisica no lo vuelca, la inclinacion la hacemos nosotros en FixedUpdate
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;   //Congelamos ya las rotaciones aqui 
         rb.centerOfMass = new Vector3(0f, -0.4f, 0f);   //Se pone mas bajo para mucha mas estabilidad como en todo 
-
-        moveAction = new InputAction("Move", InputActionType.Value);
-        moveAction.AddCompositeBinding("2DVector").With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s").With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
-        moveAction.AddBinding("<Gamepad>/leftStick");
-
-        triggerAction = new InputAction("Trigger", InputActionType.Value);
-        triggerAction.AddCompositeBinding("1DAxis").With("Positive", "<Gamepad>/rightTrigger").With("Negative", "<Gamepad>/leftTrigger");
-
-        mouseHoldAction = new InputAction("MouseHold", InputActionType.Button, "<Mouse>/rightButton");
-
-        mouseDeltaAction = new InputAction("MouseDelta", InputActionType.Value, "<Mouse>/delta");
     }
+
     private void OnEnable()
     {
-        moveAction.Enable();
-        triggerAction.Enable();
-        mouseDeltaAction.Enable();
-        mouseHoldAction.Enable();
+        if (controls == null)
+        {
+            Debug.LogError("Movimiento: arrastra el asset CarControls al campo Controls.", this);
+            enabled = false;
+            return;
+        }
 
+        map = controls.FindActionMap(actionMapName, false);
+        if (map == null)
+        {
+            Debug.LogError($"Movimiento: no existe el Action Map '{actionMapName}' en el asset.", this);
+            enabled = false;
+            return;
+        }
+
+        moveAction = map.FindAction("Move", false);
+        throttleAction = map.FindAction("Throttle", false);
+        steerHoldAction = map.FindAction("SteerHold", false);
+        steerDeltaAction = map.FindAction("SteerDelta", false);
+
+        if (moveAction == null || throttleAction == null || steerHoldAction == null || steerDeltaAction == null)
+        {
+            Debug.LogError("Movimiento: faltan acciones. Deben llamarse Move, Throttle, SteerHold y SteerDelta.", this);
+            enabled = false;
+            return;
+        }
+
+        map.Enable();
     }
+
     private void OnDisable()
     {
-        moveAction.Disable();
-        triggerAction.Disable();
-        mouseDeltaAction.Disable();
-        mouseHoldAction.Disable();
+        if (map != null) map.Disable();
     }
-
 
     void Update()
     {
         Vector2 move = moveAction.ReadValue<Vector2>();
-        throttleInput = Mathf.Clamp(move.y + triggerAction.ReadValue<float>(), -1f, 1f);
+        throttleInput = Mathf.Clamp(move.y + throttleAction.ReadValue<float>(), -1f, 1f);
         steerInput = move.x;
 
-        if (mouseRot && mouseHoldAction.IsPressed())
+        if (mouseRot && steerHoldAction.IsPressed())
         {
-            steerInput += mouseDeltaAction.ReadValue<Vector2>().x * mouseSensitivity;
+            steerInput += steerDeltaAction.ReadValue<Vector2>().x * mouseSensitivity;
         }
         steerInput = Mathf.Clamp(steerInput, -1f, 1f);
-
+        
     }
+
     private void FixedUpdate()
     {
         float dt = Time.fixedDeltaTime;
@@ -117,7 +125,7 @@ public class Movimiento : MonoBehaviour
         {
             if (throttleInput > 0.01f)
             {
-                if (local.z < 0f)                   //si va hacia atrasd hace que frene
+                if (local.z < 0f)                   //si va hacia atras hace que frene
                 {
                     local.z += brakeForce * dt;
                 }
@@ -125,11 +133,10 @@ public class Movimiento : MonoBehaviour
                 {
                     local.z += throttleInput * acceleration * dt;
                 }
-
             }
             else if (throttleInput < -0.01f)
             {
-                if (local.z > 0f)           //frenar si va hacia alante
+                if (local.z > 0f)                   //frenar si va hacia alante
                 {
                     local.z -= brakeForce * dt;
                 }
@@ -148,7 +155,6 @@ public class Movimiento : MonoBehaviour
 
             Vel = transform.TransformDirection(local);
         }
-
         //Rotacion final: empezamos con la actual y le sumamos inclinacion y giro
         Quaternion rotacion = rb.rotation;
 
@@ -161,7 +167,6 @@ public class Movimiento : MonoBehaviour
             Quaternion inclinacion = Quaternion.FromToRotation(transform.up, hit.normal) * rb.rotation;
             rotacion = Quaternion.Slerp(rb.rotation, inclinacion, alignSpeed * dt);
         }
-
         //direction
         bool reversing = throttleInput < -0.01f;
         bool canSteer = Grounded && Mathf.Abs(local.z) > minTurnSpeed && (turnReverse || !reversing);
@@ -177,5 +182,6 @@ public class Movimiento : MonoBehaviour
         //Un solo MoveRotation con todo junto
         rb.MoveRotation(rotacion);
     }
-
+    
 }
+

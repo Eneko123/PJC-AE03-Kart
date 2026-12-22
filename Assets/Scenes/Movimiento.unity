@@ -371,6 +371,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fae3b3739f639541a9e210dc0d6d05d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movimiento
+  controls: {fileID: -944628639613478452, guid: f101cd745ffc5df42872c753fd604b23, type: 3}
+  actionMapName: Player
   acceleration: 30
   reverseAcceleration: 15
   maxSpeed: 25
