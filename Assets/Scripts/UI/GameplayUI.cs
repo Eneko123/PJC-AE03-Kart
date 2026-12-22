@@ -108,6 +108,7 @@ public class GameplayUI : MonoBehaviour
     private void GuardarNombreYSalir()
     {
         DatosGuardado.Instancia.GuardarNombre(nombre.text);
+        DatosGuardado.Instancia.AgregarAlRanking();
         VolverMenuInicial();
     }
 }

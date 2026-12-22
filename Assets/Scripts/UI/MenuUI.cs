@@ -24,6 +24,9 @@ public class MenuUI : MonoBehaviour
     private float tiempoR;
     private const string MasterVolumeKey = "MasterVolume";
 
+    [Header("Ranking")]
+    public TMP_Text listaranking;
+
 
     void Start()
     {
@@ -75,6 +78,22 @@ public class MenuUI : MonoBehaviour
         inicioPanel.SetActive(false);
         cofigurationPanel.SetActive(false);
         rankingPanel.SetActive(true);
+        MostrarRanking();
+    }
+
+    private void MostrarRanking()
+    {
+        var entradas = DatosGuardado.Instancia.CargarRanking();
+        if (entradas.Count == 0)
+        {
+            listaranking.text = "Aún no hay tiempos";
+            return;
+        }
+
+        var sb = new System.Text.StringBuilder();
+        for (int i = 0; i < entradas.Count; i++)
+            sb.AppendLine($"{i + 1}. {entradas[i].nombre}  -  {entradas[i].texto}");
+        listaranking.text = sb.ToString();
     }
 
     //Gestion fuera del menu
